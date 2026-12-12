@@ -3,9 +3,11 @@ package benchmarks;
 import java.io.FileWriter;
 import java.io.IOException;
 
-public class ResultsTelemetry {
+public class Tester {
     
     private static final FileWriter writer;
+
+    private static long lastTimestamp = 0;
 
     static {
         try {
@@ -15,18 +17,33 @@ public class ResultsTelemetry {
         }
     }
 
-    private static void write(String message) {
+    private static void updateTimestamp() {
+        lastTimestamp = System.nanoTime();
+    }
+
+    private static void write(String format, Object... args) {
         try {
-            writer.write(message);
+            writer.write(String.format(format, args));
         } catch (IOException e) {
             System.err.println("Results Telemetry: Failed to write message!");
         }
     }
 
     public static void initTest(String name) {
-        write(name);
+        write("Benchmarking %s\n", name);
+        updateTimestamp();
     }
 
+    public static void reportResult(String test, int iterations) {
+        long elapsedTime = System.nanoTime() - lastTimestamp;
+        write("\n\t%s:\n\t\telapsed: %d ms\n\t\titerations: %d\n\t\taverage time: %d ms\n", test, elapsedTime / 1_000_000, iterations, elapsedTime / iterations / 1_000_000);
+        updateTimestamp();
+
+    }
+
+    public static void finishTest() {
+        write("\n\n");
+    }
 
     public static void flush() {
         try {

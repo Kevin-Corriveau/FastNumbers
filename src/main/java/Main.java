@@ -1,11 +1,9 @@
-import benchmarks.ResultsTelemetry;
+import benchmarks.Benchmarks;
 
 public class Main {
     
     public static void main(String[] args) throws Exception {
-        System.out.println("Hello, world");
-        ResultsTelemetry.initTest("add");
-        ResultsTelemetry.flush();
+        Benchmarks.run();
     }
 
 }
