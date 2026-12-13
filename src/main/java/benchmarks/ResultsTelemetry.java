@@ -3,7 +3,7 @@ package benchmarks;
 import java.io.FileWriter;
 import java.io.IOException;
 
-public class Tester {
+public class ResultsTelemetry {
     
     private static final FileWriter writer;
 
@@ -29,8 +29,16 @@ public class Tester {
         }
     }
 
+    public static void initSection(String name) {
+        write("********** %s **********\n\n", name);
+    }
+
     public static void initTest(String name) {
         write("Benchmarking %s\n", name);
+        updateTimestamp();
+    }
+
+    public static void startTiming() {
         updateTimestamp();
     }
 
