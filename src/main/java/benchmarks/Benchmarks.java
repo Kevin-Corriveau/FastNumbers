@@ -11,9 +11,16 @@ import numbers.NativeInteger;
 public class Benchmarks {
     
     public static void run() {
+        Tester.initSection("Cold");
         baseline();
         // bigNumber(); // too slow
         nativeNums();
+
+        Tester.initSection("Hot");
+        baseline();
+        // bigNumber(); // too slow
+        nativeNums();
+
         Tester.flush();
     }
 
@@ -85,9 +92,7 @@ public class Benchmarks {
 
     private static <T> void printNums(T[] nums) {
         for(int i = 0; i < nums.length; i++)
-            System.out.println(nums[i].toString());
-
-        System.out.print("\n\n");
+            nums[i].toString();
     }
 
     private static void baseline() {
@@ -98,30 +103,26 @@ public class Benchmarks {
         Tester.reportResult("create numbers (from decimal string)", numbers.length);
 
         printNums(numbers);
-        Tester.reportResult("print numbers (system out)", numbers.length);
+        Tester.reportResult("print numbers (toString)", numbers.length);
 
         numbers = createNums(BigInteger::new, BigInteger[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].add(number);
-        printNums(numbers);
         Tester.reportResult("add numbers", numbers.length);    
 
         numbers = createNums(BigInteger::new, BigInteger[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].subtract(number);
-        printNums(numbers);
         Tester.reportResult("substract numbers", numbers.length);
 
         numbers = createNums(BigInteger::new, BigInteger[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].multiply(number);
-        printNums(numbers);
         Tester.reportResult("multiply numbers", numbers.length);
 
         numbers = createNums(BigInteger::new, BigInteger[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].divide(number);
-        printNums(numbers);
         Tester.reportResult("divide numbers", numbers.length);
 
         Tester.finishTest();
@@ -135,30 +136,26 @@ public class Benchmarks {
         Tester.reportResult("create numbers (from decimal string)", numbers.length);
 
         printNums(numbers);
-        Tester.reportResult("print numbers (system out)", numbers.length);
+        Tester.reportResult("print numbers (toString)", numbers.length);
 
         numbers = createNums(BigNumber::new, BigNumber[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].optimizedAdd(number);
-        printNums(numbers);
         Tester.reportResult("add numbers", numbers.length);    
 
         numbers = createNums(BigNumber::new, BigNumber[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].optimizedSub(number);
-        printNums(numbers);
         Tester.reportResult("substract numbers", numbers.length);
 
         numbers = createNums(BigNumber::new, BigNumber[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].multiplyBy2();
-        printNums(numbers);
         Tester.reportResult("multiply by 2", numbers.length);
 
         numbers = createNums(BigNumber::new, BigNumber[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].isAbsolutelyGreaterThan(number) ? numbers[i] : number;
-        printNums(numbers);
         Tester.reportResult("absolute comparison", numbers.length);
 
         Tester.finishTest();
@@ -172,33 +169,29 @@ public class Benchmarks {
         Tester.reportResult("create numbers (from decimal string)", numbers.length);
 
         printNums(numbers);
-        Tester.reportResult("print numbers (system out)", numbers.length);
+        Tester.reportResult("print numbers (toString)", numbers.length);
 
         numbers = createNums(NativeInteger::fromDecimal, NativeInteger[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].add(number);
-        printNums(numbers);
         for(int i = 0; i < numbers.length; i++) numbers[i].close();
         Tester.reportResult("add numbers", numbers.length);    
 
         numbers = createNums(NativeInteger::fromDecimal, NativeInteger[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].sub(number);
-        printNums(numbers);
         for(int i = 0; i < numbers.length; i++) numbers[i].close();
         Tester.reportResult("substract numbers", numbers.length);
 
         numbers = createNums(NativeInteger::fromDecimal, NativeInteger[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].mul(number);
-        printNums(numbers);
         for(int i = 0; i < numbers.length; i++) numbers[i].close();
         Tester.reportResult("multiply numbers", numbers.length);
 
         numbers = createNums(NativeInteger::fromDecimal, NativeInteger[]::new);
         for(int i = 0; i < numbers.length; i++)
             numbers[i] = numbers[i].div(number);
-        printNums(numbers);
         for(int i = 0; i < numbers.length; i++) numbers[i].close();
         Tester.reportResult("divide numbers", numbers.length);
 

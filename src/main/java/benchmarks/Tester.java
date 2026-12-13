@@ -29,6 +29,10 @@ public class Tester {
         }
     }
 
+    public static void initSection(String name) {
+        write("********** %s **********\n\n", name);
+    }
+
     public static void initTest(String name) {
         write("Benchmarking %s\n", name);
         updateTimestamp();
