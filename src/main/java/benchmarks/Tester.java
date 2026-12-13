@@ -38,6 +38,10 @@ public class Tester {
         updateTimestamp();
     }
 
+    public static void startTiming() {
+        updateTimestamp();
+    }
+
     public static void reportResult(String test, int iterations) {
         long elapsedTime = System.nanoTime() - lastTimestamp;
         write("\n\t%s:\n\t\telapsed: %d nano\n\t\titerations: %d\n\t\taverage time: %d nano\n", test, elapsedTime, iterations, elapsedTime / iterations);
