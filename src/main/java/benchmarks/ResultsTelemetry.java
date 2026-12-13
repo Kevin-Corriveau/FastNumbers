@@ -3,7 +3,7 @@ package benchmarks;
 import java.io.FileWriter;
 import java.io.IOException;
 
-public class Tester {
+public class ResultsTelemetry {
     
     private static final FileWriter writer;
 
