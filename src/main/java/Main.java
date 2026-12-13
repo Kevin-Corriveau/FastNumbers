@@ -1,11 +1,12 @@
 import benchmarks.Benchmarks;
 import numbers.BigNumber;
+import tests.Tests;
 
 public class Main {
     
     public static void main(String[] args) throws Exception {
-        Benchmarks.run();
-        // errorsWithBigNumber();
+        // Benchmarks.run();
+        Tests.run();
     }
 
     private static void errorsWithBigNumber() {

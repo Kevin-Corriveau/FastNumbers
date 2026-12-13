@@ -86,7 +86,7 @@ public class Benchmarks {
         ResultsTelemetry.startTiming();
 
         for(int i = 0; i < numbers.length; i++)
-            numbers[i] = numbers[i].add(number);
+            numbers[i] = numbers[i].add(number); // mem leak
         ResultsTelemetry.reportResult("add numbers", numbers.length);
         for(int i = 0; i < numbers.length; i++) numbers[i].close();
         numbers = createNums(NativeInteger::fromDecimal, NativeInteger[]::new);
